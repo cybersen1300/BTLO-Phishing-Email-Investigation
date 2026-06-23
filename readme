@@ -1,0 +1,171 @@
+# BTLO - The Planet's Prestige
+
+## Overview
+
+This project documents my investigation of a phishing email from the Blue Team Labs Online (BTLO) challenge **"The Planet's Prestige"**.
+
+The objective was to analyze a suspicious email, identify phishing indicators, investigate attacker infrastructure, and collect Indicators of Compromise (IOCs).
+
+---
+
+## Objective
+
+* Analyze a suspicious email
+* Identify phishing indicators
+* Investigate attacker infrastructure
+* Collect Indicators of Compromise (IOCs)
+* Document findings using a structured investigation process
+
+---
+
+## Skills Demonstrated
+
+* Email Header Analysis
+* SPF Validation
+* Base64 Decoding
+* Attachment Analysis
+* File Signature Verification
+* IOC Identification
+* Threat Intelligence
+* Incident Investigation
+* Technical Documentation
+
+---
+
+## Tools Used
+
+* CyberChef
+* ExifTool
+* HxD
+* Blue Team Labs Online
+
+---
+
+## Key Findings
+
+* SPF authentication failed
+* Sender and Reply-To addresses differed
+* The email originated from a suspicious third-party email service
+* The email body was Base64 encoded
+* The attachment was disguised as a PDF but was actually a ZIP archive
+* Multiple Indicators of Compromise (IOCs) were identified
+
+---
+
+## Investigation Steps
+
+### Step 1: Email Header Analysis
+
+The email headers were reviewed to determine the source of the message and identify authentication failures.
+
+![SPF Failure](screenshots/01-spf-failure.png)
+
+**Figure 1:** SPF authentication failed, indicating that the sending IP address (93.99.104.210) was not authorized to send email on behalf of the claimed domain. This is a common phishing indicator and may suggest sender spoofing.
+
+---
+
+### Step 2: Reply-To Analysis
+
+The sender and Reply-To fields were compared to identify suspicious redirection techniques.
+
+![Reply-To Analysis](screenshots/02-reply-to-analysis.png)
+
+**Figure 2:** The sender address differed from the Reply-To address, suggesting that responses would be redirected to an attacker-controlled mailbox.
+
+---
+
+### Step 3: Email Service Identification
+
+Email routing information was examined to identify the service used to send the message.
+
+![Email Service](screenshots/03-email-service.png)
+
+**Figure 3:** Analysis of the email headers revealed that the message originated from Emkei.cz rather than a legitimate corporate mail server.
+
+---
+
+### Step 4: Encoded Email Content
+
+The email body contained Base64 encoded content.
+
+![Encoded Email Body](screenshots/04-encoded-email-body.png)
+
+**Figure 4:** The email content was encoded using Base64 and required decoding before it could be analyzed.
+
+---
+
+### Step 5: Base64 Decoding
+
+CyberChef was used to decode the Base64 encoded content.
+
+![Base64 Decoding](screenshots/05-base64-decoding.png)
+
+**Figure 5:** Decoding the email revealed the attacker's message and provided additional information used during the investigation.
+
+---
+
+### Step 6: Attachment Analysis
+
+The attachment was named `PuzzleToCoCanDa.pdf`. To verify the true file type, the attachment content was decoded from Base64 and converted to hexadecimal.
+
+![File Signature Analysis](screenshots/06-file-signature-analysis-part1.png)
+
+**Figure 6:** The decoded attachment begins with the bytes `50 4B 03 04`.
+
+The file signature was then compared against known file signatures.
+
+![File Signature Lookup](screenshots/07-file-signature-analysis-part2.png)
+
+**Figure 7:** The file signature `50 4B 03 04` corresponds to a ZIP archive. Although the attachment was named `PuzzleToCoCanDa.pdf`, analysis confirmed that it was actually a ZIP file. This demonstrates the importance of validating file signatures rather than relying on file extensions.
+
+---
+
+### Step 7: Challenge Completion
+
+![Challenge Completion](screenshots/08-challenge-completion.png)
+
+**Figure 8:** Successful completion of the Blue Team Labs Online phishing email investigation challenge.
+
+---
+
+## Indicators of Compromise (IOCs)
+
+| Type             | Value                                                     |
+| ---------------- | --------------------------------------------------------- |
+| Email Service    | Emkei.cz                                                  |
+| Source IP        | 93.99.104.210                                             |
+| Sender Email     | [billjobs@microapple.com](mailto:billjobs@microapple.com) |
+| Reply-To Address | [negeja3921@pashter.com](mailto:negeja3921@pashter.com)   |
+| Domain           | pashter.com                                               |
+| Attachment       | PuzzleToCoCanDa.pdf                                       |
+
+---
+
+## Investigation Outcome
+
+The investigation identified multiple phishing indicators, including SPF authentication failure, mismatched sender and Reply-To addresses, Base64 encoded content, and a misleading attachment file type.
+
+Further analysis revealed attacker-controlled infrastructure and additional evidence that assisted in identifying the threat actor.
+
+---
+
+## What I Learned
+
+Through this investigation I learned how to:
+
+* Analyze email headers
+* Verify SPF authentication results
+* Identify suspicious Reply-To addresses
+* Decode Base64 encoded content
+* Verify file types using file signatures
+* Collect and document Indicators of Compromise (IOCs)
+* Follow a structured phishing investigation process
+
+---
+
+## References
+
+* Blue Team Labs Online (BTLO)
+* CyberChef
+* ExifTool Documentation
+* Gary Kessler File Signature Database
